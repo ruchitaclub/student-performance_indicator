@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Performance Report</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="report-container">
+    <header class="report-header">
+      <div class="header-content-report">
+        <h1>Student Performance Report</h1>
+        <h2>CRT Student Evaluation Summary</h2>
+        <div class="header-accent-report"></div>
+      </div>
+    </header>
+
+    <div class="report-content">
+      <!-- Student Information -->
+      <section class="report-section">
+        <div class="section-header-report">
+          <h3>Student Information</h3>
+          <div class="section-accent-report"></div>
+        </div>
+        <div class="student-info-grid">
+          <div class="info-card">
+            <div class="info-icon">👤</div>
+            <div class="info-label">Student Name</div>
+            <div class="info-value" id="reportName">-</div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">🔢</div>
+            <div class="info-label">Roll Number</div>
+            <div class="info-value" id="reportRoll">-</div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">🏫</div>
+            <div class="info-label">Branch</div>
+            <div class="info-value" id="reportBranch">-</div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">📅</div>
+            <div class="info-label">Evaluation Date</div>
+            <div class="info-value" id="reportDate">-</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Performance Overview -->
+      <section class="report-section">
+        <div class="section-header-report">
+          <h3>Performance Overview</h3>
+          <div class="section-accent-report"></div>
+        </div>
+        <div class="performance-overview">
+          <div class="overview-card">
+            <div class="overview-icon">🏆</div>
+            <h4>Overall Score</h4>
+            <div class="overview-score" id="grandTotalScore">0</div>
+            <div class="readiness-indicator">
+              <span class="readiness-label">Readiness Level:</span>
+              <span class="readiness-value" id="readinessIndicator">-</span>
+            </div>
+          </div>
+          
+          <div class="overview-card">
+            <div class="overview-icon">🧮</div>
+            <h4>Aptitude Skills</h4>
+            <div class="overview-score" id="aptitudeScore">0/30</div>
+            <div class="progress-container-report">
+              <div class="progress-fill-report" id="aptitudeProgress" style="width: 0%; background: #3498db;"></div>
+            </div>
+          </div>
+          
+          <div class="overview-card">
+            <div class="overview-icon">💻</div>
+            <h4>Technical Skills</h4>
+            <div class="overview-score" id="technicalScore">0/30</div>
+            <div class="progress-container-report">
+              <div class="progress-fill-report" id="technicalProgress" style="width: 0%; background: #2ecc71;"></div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="performance-overview">
+          <div class="overview-card">
+            <div class="overview-icon">👥</div>
+            <h4>Soft Skills</h4>
+            <div class="overview-score" id="softSkillsScore">0/20</div>
+            <div class="progress-container-report">
+              <div class="progress-fill-report" id="softSkillsProgress" style="width: 0%; background: #9b59b6;"></div>
+            </div>
+          </div>
+          
+          <div class="overview-card">
+            <div class="overview-icon">💬</div>
+            <h4>Group Discussion</h4>
+            <div class="overview-score" id="gdScore">0/10</div>
+            <div class="progress-container-report">
+              <div class="progress-fill-report" id="gdProgress" style="width: 0%; background: #e67e22;"></div>
+            </div>
+          </div>
+          
+          <div class="overview-card">
+            <div class="overview-icon">🎤</div>
+            <h4>Personal Interview</h4>
+            <div class="overview-score" id="piScore">0/10</div>
+            <div class="progress-container-report">
+              <div class="progress-fill-report" id="piProgress" style="width: 0%; background: #e74c3c;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detailed Performance Analysis -->
+      <section class="report-section performance-details">
+        <div class="section-header-report">
+          <h3>Detailed Performance Analysis</h3>
+          <div class="section-accent-report"></div>
+        </div>
+        
+        <!-- Aptitude Details -->
+        <div class="detail-category">
+          <h4>Aptitude Skills (30 Marks)</h4>
+          <table class="detail-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Max</th>
+                <th>Marks</th>
+                <th>Percentage</th>
+                <th>Progress</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Quantitative Ability</td>
+                <td>10</td>
+                <td id="apt1Detail">0</td>
+                <td id="apt1Percent">0%</td>
+                <td>
+                  <div class="progress-container-report">
+                    <div class="progress-fill-report" id="apt1Progress" style="width: 0%; background: #3498db;"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Logical Reasoning</td>
+                <td>10</td>
+                <td id="apt2Detail">0</td>
+                <td id="apt2Percent">0%</td>
+                <td>
+                  <div class="progress-container-report">
+                    <div class="progress-fill-report" id="apt2Progress" style="width: 0%; background: #3498db;"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Verbal Ability</td>
+                <td>10</td>
+                <td id="apt3Detail">0</td>
+                <td id="apt3Percent">0%</td>
+                <td>
+                  <div class="progress-container-report">
+                    <div class="progress-fill-report" id="apt3Progress" style="width: 0%; background: #3498db;"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="2"><strong>Total</strong></td>
+                <td><strong id="aptTotalDetail">0</strong></td>
+                <td><strong id="aptPercentDetail">0%</strong></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- Technical Details -->
+        <div class="detail-category">
+          <h4>Technical Skills (30 Marks)</h4>
+          <table class="detail-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Max</th>
+                <th>Marks</th>
+                <th>Percentage</th>
+                <th>Progress</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Core Knowledge</td>
+                <td>10</td>
+                <td id="tech1Detail">0</td>
+                <td id="tech1Percent">0%</td>
+                <td>
+                  <div class="progress-container-report">
+                    <div class="progress-fill-report" id="tech1Progress" style="width: 0%; background: #2ecc71;"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Programming Skills</td>
+                <td>10</td>
+                <td id="tech2Detail">0</td>
+                <td id="tech2Percent">0%</td>
+                <td>
+                  <div class="progress-container-report">
+                    <div class="progress-fill-report" id="tech2Progress" style="width: 0%; background: #2ecc71;"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Coding/Problem Solving</td>
+                <td>10</td>
+                <td id="tech3Detail">0</td>
+                <td id="tech3Percent">0%</td>
+                <td>
+                  <div class="progress-container-report">
+                    <div class="progress-fill-report" id="tech3Progress" style="width: 0%; background: #2ecc71;"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="2"><strong>Total</strong></td>
+                <td><strong id="techTotalDetail">0</strong></td>
+                <td><strong id="techPercentDetail">0%</strong></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- Soft Skills Details -->
+        <div class="detail-category">
+          <h4>Soft Skills (20 Marks)</h4>
+          <table class="detail-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Max</th>
+                <th>Marks</th>
+                <th>Percentage</th>
+                <th>Progress</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Communication</td>
+                <td>5</td>
+                <td id="soft1Detail">0</td>
+                <td id="soft1Percent">0%</td>
+                <td>
+                  <div class="progress-container-report">
+                    <div class="progress-fill-report" id="soft1Progress" style="width: 0%; background: #9b59b6;"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Confidence</td>
+                <td>5</td>
+                <td id="soft2Detail">0</td>
+                <td id="soft2Percent">0%</td>
+                <td>
+                  <div class="progress-container-report">
+                    <div class="progress-fill-report" id="soft2Progress" style="width: 0%; background: #9b59b6;"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Teamwork</td>
+                <td>5</td>
+                <td id="soft3Detail">0</td>
+                <td id="soft3Percent">0%</td>
+                <td>
+                  <div class="progress-container-report">
+                    <div class="progress-fill-report" id="soft3Progress" style="width: 0%; background: #9b59b6;"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Presentation</td>
+                <td>5</td>
+                <td id="soft4Detail">0</td>
+                <td id="soft4Percent">0%</td>
+                <td>
+                  <div class="progress-container-report">
+                    <div class="progress-fill-report" id="soft4Progress" style="width: 0%; background: #9b59b6;"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="2"><strong>Total</strong></td>
+                <td><strong id="softTotalDetail">0</strong></td>
+                <td><strong id="softPercentDetail">0%</strong></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- GD Details -->
+        <div class="detail-category">
+          <h4>Group Discussion (10 Marks)</h4>
+          <table class="detail-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Max</th>
+                <th>Marks</th>
+                <th>Percentage</th>
+                <th>Progress</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Content & Relevance</td>
+                <td>4</td>
+                <td id="gd1Detail">0</td>
+                <td id="gd1Percent">0%</td>
+                <td>
+                  <div class="progress-container-report">
+                    <div class="progress-fill-report" id="gd1Progress" style="width: 0%; background: #e67e22;"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Communication</td>
+                <td>3</td>
+                <td id="gd2Detail">0</td>
+                <td id="gd2Percent">0%</td>
+                <td>
+                  <div class="progress-container-report">
+                    <div class="progress-fill-report" id="gd2Progress" style="width: 0%; background: #e67e22;"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Teamwork</td>
+                <td>3</td>
+                <td id="gd3Detail">0</td>
+                <td id="gd3Percent">0%</td>
+                <td>
+                  <div class="progress-container-report">
+                    <div class="progress-fill-report" id="gd3Progress" style="width: 0%; background: #e67e22;"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="2"><strong>Total</strong></td>
+                <td><strong id="gdTotalDetail">0</strong></td>
+                <td><strong id="gdPercentDetail">0%</strong></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- PI Details -->
+        <div class="detail-category">
+          <h4>Personal Interview (10 Marks)</h4>
+          <table class="detail-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Max</th>
+                <th>Marks</th>
+                <th>Percentage</th>
+                <th>Progress</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>HR Interview</td>
+                <td>5</td>
+                <td id="pi1Detail">0</td>
+                <td id="pi1Percent">0%</td>
+                <td>
+                  <div class="progress-container-report">
+                    <div class="progress-fill-report" id="pi1Progress" style="width: 0%; background: #e74c3c;"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Technical Interview</td>
+                <td>5</td>
+                <td id="pi2Detail">0</td>
+                <td id="pi2Percent">0%</td>
+                <td>
+                  <div class="progress-container-report">
+                    <div class="progress-fill-report" id="pi2Progress" style="width: 0%; background: #e74c3c;"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="2"><strong>Total</strong></td>
+                <td><strong id="piTotalDetail">0</strong></td>
+                <td><strong id="piPercentDetail">0%</strong></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Trainer's Feedback -->
+      <section class="report-section feedback-section-report">
+        <div class="section-header-report">
+          <h3>Trainer's Feedback</h3>
+          <div class="section-accent-report"></div>
+        </div>
+        <div class="feedback-grid">
+          <div class="feedback-card">
+            <div class="feedback-header-report">
+              <div class="feedback-icon-report">⭐</div>
+              <h4>Strengths</h4>
+            </div>
+            <div class="feedback-content-report" id="strengthsReport">-</div>
+          </div>
+          <div class="feedback-card">
+            <div class="feedback-header-report">
+              <div class="feedback-icon-report">🛠️</div>
+              <h4>Areas for Improvement</h4>
+            </div>
+            <div class="feedback-content-report" id="improvementsReport">-</div>
+          </div>
+          <div class="feedback-card">
+            <div class="feedback-header-report">
+              <div class="feedback-icon-report">📝</div>
+              <h4>Action Plan</h4>
+            </div>
+            <div class="feedback-content-report" id="actionPlanReport">-</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Action Buttons -->
+      <div class="report-actions">
+        <button class="btn print-btn" onclick="window.print()">Print Report</button>
+        <button class="btn back-btn" onclick="window.location.href='index.html'">Back to Evaluation</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="report.js"></script>
+</body>
+</html>
